@@ -1,12 +1,35 @@
 
-import { View, Text, StyleSheet, ScrollView } from "react-native";
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { colors } from "@/styles/commonStyles";
+import { IconSymbol } from "@/components/IconSymbol";
 import React from "react";
 
 export default function ProfileScreen() {
+  const router = useRouter();
+
+  const handleBackPress = () => {
+    console.log("User tapped back button - returning to meditation");
+    router.back();
+  };
+
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
+      {/* Back button in top-left corner */}
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={handleBackPress}
+        activeOpacity={0.6}
+      >
+        <IconSymbol
+          ios_icon_name="chevron.left"
+          android_material_icon_name="arrow-back"
+          size={24}
+          color={colors.textSecondary}
+        />
+      </TouchableOpacity>
+
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Text style={styles.title}>About This Practice</Text>
@@ -62,10 +85,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
+  backButton: {
+    position: "absolute",
+    top: 60,
+    left: 24,
+    zIndex: 10,
+    padding: 8,
+  },
   scrollContent: {
     paddingHorizontal: 32,
     paddingTop: 40,
-    paddingBottom: 120,
+    paddingBottom: 60,
   },
   header: {
     marginBottom: 40,

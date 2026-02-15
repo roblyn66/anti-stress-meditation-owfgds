@@ -2,10 +2,12 @@
 import React, { useState, useEffect, useRef } from "react";
 import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { colors } from "@/styles/commonStyles";
 import { IconSymbol } from "@/components/IconSymbol";
 
 export default function HomeScreen() {
+  const router = useRouter();
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -73,12 +75,31 @@ export default function HomeScreen() {
     setElapsedSeconds(0);
   };
 
+  const handleInfoPress = () => {
+    console.log("User tapped info button - navigating to About");
+    router.push("/(tabs)/profile");
+  };
+
   const phaseText = getPhaseText();
   const secondaryText = getSecondaryText();
   const timeDisplay = formatTime(displaySeconds);
 
   return (
     <SafeAreaView style={styles.container} edges={["top"]}>
+      {/* Subtle info button in top-right corner */}
+      <TouchableOpacity
+        style={styles.infoButton}
+        onPress={handleInfoPress}
+        activeOpacity={0.6}
+      >
+        <IconSymbol
+          ios_icon_name="info.circle"
+          android_material_icon_name="info"
+          size={24}
+          color={colors.textSecondary}
+        />
+      </TouchableOpacity>
+
       <View style={styles.header}>
         <Text style={styles.appTitle}>Anti-Stress Meditation</Text>
       </View>
@@ -131,6 +152,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.background,
+  },
+  infoButton: {
+    position: "absolute",
+    top: 60,
+    right: 24,
+    zIndex: 10,
+    padding: 8,
   },
   header: {
     paddingHorizontal: 32,
